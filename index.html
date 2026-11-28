@@ -295,6 +295,8 @@
     .font-bold { font-weight: 700; }
     .leading-relaxed { line-height: 1.625; }
     .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .uppercase { text-transform: uppercase; }
     .text-center { text-align: center; }
     .text-left { text-align: left; }
     .text-right { text-align: right; }
@@ -389,36 +391,45 @@
     .nav-link { font-weight: 500; }
     .pal-trigger { display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; height: 34px; padding: 0 10px; }
 
-    /* Calm UI Mode Overrides */
+    /* Calm UI Mode Overrides (Whisper-Quiet Sidebar & 1-by-1 Guided Flow) */
     html.calm-ui body { background-color: var(--background); }
-    html.calm-ui .glass-card { border-color: color-mix(in srgb, var(--border) 62%, transparent); }
+    html.calm-ui .glass-card { border-color: color-mix(in srgb, var(--border) 46%, transparent); box-shadow: 0 2px 10px -4px rgba(0,0,0,0.08); }
+    html.calm-ui .soft-panel { border-color: color-mix(in srgb, var(--border) 42%, transparent); }
     html.calm-ui .hdr-classic-only { display: none !important; }
     html.calm-ui .sidebar-only { display: flex; }
     html.calm-ui span.sidebar-only, html.calm-ui button.sidebar-only, html.calm-ui div.sidebar-only { display: flex; }
-    html.calm-ui .app-shell { max-width: 1200px; padding: 16px; }
-    html.calm-ui .app-header { padding: 12px; }
-    html.calm-ui .main-nav { flex-direction: column; flex-wrap: nowrap; gap: 4px; padding-top: 0; }
-    html.calm-ui .nav-link { width: 100%; justify-content: space-between; text-align: left; height: 36px; min-height: 36px; border-color: transparent; background: transparent; color: var(--muted-foreground); border-radius: 8px; padding: 0 10px; }
+    html.calm-ui div.sidebar-prog-track { display: block; width: 100%; height: 4px; border-radius: 9999px; background: color-mix(in srgb, var(--border) 60%, transparent); overflow: hidden; }
+    .sidebar-prog-track { display: none; }
+    .sidebar-prog-fill { height: 100%; border-radius: 9999px; background: var(--primary); transition: width .25s ease; }
+    .sidebar-meta-row { justify-content: space-between; gap: 6px; font-size: 11px; color: var(--muted-foreground); }
+    html.calm-ui .app-shell { max-width: 1160px; padding: 16px; }
+    html.calm-ui .app-header { padding: 14px 12px; border-color: color-mix(in srgb, var(--border) 42%, transparent); }
+    html.calm-ui .main-nav { flex-direction: column; flex-wrap: nowrap; gap: 3px; padding-top: 0; }
+    html.calm-ui .nav-link { width: 100%; justify-content: space-between; text-align: left; height: 35px; min-height: 35px; border-color: transparent; background: transparent; color: var(--muted-foreground); border-radius: 8px; padding: 0 10px; }
     html.calm-ui .nav-link:hover { background: var(--secondary); color: var(--foreground); border-color: transparent; }
     html.calm-ui .nav-link.active { background: var(--primary); color: var(--primary-foreground); font-weight: 600; }
-    html.calm-ui .sidebar-more { display: block; border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent); padding-top: 8px; margin-top: 4px; }
-    html.calm-ui .sidebar-more > summary { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; font-size: 11.5px; font-weight: 700; color: var(--muted-foreground); border-radius: 8px; line-height: 16px; }
+    html.calm-ui .sidebar-more { display: block; border-top: 1px solid color-mix(in srgb, var(--border) 42%, transparent); padding-top: 8px; margin-top: 4px; }
+    html.calm-ui .sidebar-more > summary { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; font-size: 11.5px; font-weight: 600; color: var(--muted-foreground); border-radius: 8px; line-height: 16px; }
     html.calm-ui .sidebar-more > summary:hover { background: var(--secondary); color: var(--foreground); }
     html.calm-ui .sidebar-more > summary::after { content: ""; width: 7px; height: 7px; border-right: 1.75px solid currentColor; border-bottom: 1.75px solid currentColor; transform: rotate(45deg); transition: transform .2s; flex-shrink: 0; }
     html.calm-ui .sidebar-more[open] > summary::after { transform: rotate(-135deg); }
-    html.calm-ui .nav-more-list { display: flex; flex-direction: column; gap: 3px; padding-top: 4px; }
-    html.calm-ui .pal-trigger { width: 100%; height: 34px; }
-    html.calm-ui .sidebar-footer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
-    html.calm-ui .sidebar-footer button { font-size: 11px; padding: 6px 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; justify-content: center; }
+    html.calm-ui .nav-more-list { display: flex; flex-direction: column; gap: 2px; padding-top: 4px; }
+    html.calm-ui .pal-trigger { width: 100%; height: 34px; border-color: color-mix(in srgb, var(--border) 55%, transparent); }
+    html.calm-ui .sidebar-footer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--border) 42%, transparent); }
+    html.calm-ui .sidebar-footer button { font-size: 11px; padding: 6px 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; justify-content: center; border-color: transparent !important; background: transparent !important; color: var(--muted-foreground) !important; border-radius: 8px; font-weight: 500; }
+    html.calm-ui .sidebar-footer button:hover { background: var(--secondary) !important; color: var(--foreground) !important; }
+    html.calm-ui .sidebar-footer #hdr-drawer-btn { background: var(--secondary) !important; color: var(--foreground) !important; font-weight: 600; margin-top: 2px; }
+    html.calm-ui .sidebar-footer #hdr-drawer-btn:hover { color: var(--primary) !important; }
     html.calm-ui .sidebar-footer-span2 { grid-column: span 2 / span 2; }
     html.calm-ui .calm-col { max-width: 860px; margin-left: auto; margin-right: auto; width: 100%; }
+    html.calm-ui .guided-col { max-width: 740px; margin-left: auto; margin-right: auto; width: 100%; }
     html.calm-ui .stats-drawer-wrap { position: fixed; inset: 0; z-index: 85; background: rgba(8,10,20,0.55); backdrop-filter: blur(2px); padding: 6vh 16px 16px; overflow-y: auto; display: none; align-items: flex-start; justify-content: center; }
     html.calm-ui .stats-drawer-wrap.on { display: flex; }
     html.calm-ui .stats-drawer-panel { width: 100%; max-width: 960px; background: var(--card); color: var(--foreground); border: 1px solid var(--card-border); border-radius: 16px; box-shadow: 0 20px 30px -8px rgba(0,0,0,0.22); padding: 18px; }
     html.calm-ui .stats-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
     @media (min-width: 900px) {
-      html.calm-ui .app-shell { display: grid; grid-template-columns: 244px minmax(0, 1fr); gap: 22px; align-items: start; padding: 18px 20px; }
-      html.calm-ui .app-header { position: sticky; top: 18px; max-height: calc(100vh - 36px); overflow-y: auto; padding: 14px; }
+      html.calm-ui .app-shell { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 28px; align-items: start; padding: 20px 22px; }
+      html.calm-ui .app-header { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; padding: 14px 12px; }
     }
     @media (max-width: 899px) {
       html.calm-ui .mobile-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; }
@@ -427,8 +438,28 @@
       html.calm-ui .sidebar-head-desktop { display: none; }
     }
 
-    /* Unified Today Cockpit, Step-by-Step Mission Stages & Segmented Sub-Tabs */
-    .today-cockpit { padding: 14px 16px; }
+    /* Unified Today Cockpit, 1-by-1 Guided Flow Stepper, Lesson Blocks & Sub-Tabs */
+    .today-cockpit { padding: 16px; }
+    html.calm-ui .focus-card { padding: 20px 22px !important; }
+    @media (min-width: 768px) { html.calm-ui .focus-card { padding: 24px 26px !important; } }
+    .flow-stepper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 5px; border-radius: 12px; background: var(--card); border: 1px solid color-mix(in srgb, var(--border) 48%, transparent); }
+    @media (max-width: 639px) { .flow-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .flow-step { font-size: 11.5px; font-weight: 600; padding: 7px 9px; border-radius: 8px; color: var(--muted-foreground); background: transparent; border: 0; cursor: pointer; text-align: center; transition: all .15s ease; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .flow-step:hover { color: var(--foreground); background: var(--secondary); }
+    .flow-step.active { background: var(--primary); color: var(--primary-foreground); font-weight: 700; }
+    .flow-step.done { color: var(--success); background: color-mix(in srgb, var(--success) 10%, transparent); }
+    html:not(.calm-ui) .flow-stepper { display: none !important; }
+    .lesson-blocks { display: flex; flex-direction: column; gap: 10px; }
+    .lesson-head { font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--primary); }
+    .lesson-point { font-size: 14.5px; line-height: 1.72; padding: 13px 16px; border-radius: 10px; background: var(--secondary); border: 1px solid color-mix(in srgb, var(--border) 42%, transparent); color: var(--prose-foreground); }
+    .lesson-point code { font-size: 13px; padding: 1px 5px; border-radius: 5px; background: color-mix(in srgb, var(--background) 65%, transparent); }
+    .step-check-item { font-size: 14px; line-height: 1.62; padding: 13px 16px; border-radius: 10px; background: var(--secondary); border: 1px solid color-mix(in srgb, var(--border) 45%, transparent); display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+    .quiet-footer-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--border) 38%, transparent); }
+    .quiet-link { font-size: 12px; font-weight: 600; color: var(--muted-foreground); background: transparent; border: 0; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
+    .quiet-link:hover { color: var(--foreground); background: var(--secondary); }
+    .flow-return-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 14px; border-radius: 10px; background: var(--card); border: 1px solid color-mix(in srgb, var(--border) 50%, transparent); font-size: 12px; max-width: 860px; margin-left: auto; margin-right: auto; width: 100%; }
+    .zeta-next-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 10px; background: color-mix(in srgb, var(--success) 10%, var(--card)); border: 1px solid color-mix(in srgb, var(--success) 40%, transparent); font-size: 12.5px; }
+    html:not(.calm-ui) .flow-return-bar { display: none !important; }
     .step-grid-3 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 8px; }
     @media (min-width: 700px) { .step-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .today-mini-card { background: var(--secondary); border: 1px solid color-mix(in srgb, var(--border) 65%, transparent); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; min-width: 0; }
@@ -446,6 +477,9 @@
     html:not(.calm-ui) .stage-bar { display: none !important; }
     html:not(.calm-ui) .calm-only-btn { display: none !important; }
     html:not(.calm-ui) #buddy-rail-drawer > summary { display: none; }
+    html.calm-ui #tab-buddy details.fold { border-color: color-mix(in srgb, var(--border) 38%, transparent); background: transparent; }
+    html.calm-ui #tab-buddy details.fold > summary { padding: 9px 12px; font-size: 12.5px; color: var(--muted-foreground); font-weight: 600; }
+    html.calm-ui #tab-buddy details.fold > summary:hover { color: var(--foreground); }
     details.topic-deep { border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent); padding-top: 6px; margin-top: 4px; }
     details.topic-deep > summary { list-style: none; cursor: pointer; font-size: 11.5px; font-weight: 700; color: var(--primary); display: flex; align-items: center; justify-content: space-between; user-select: none; }
     details.topic-deep > summary::-webkit-details-marker { display: none; }
@@ -592,13 +626,14 @@
       </div>
 
       <div class="sidebar-body">
-        <!-- Brand & Calm Header -->
-        <div class="sidebar-head-desktop space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
+        <!-- Brand & Whisper-Quiet Header -->
+        <div class="sidebar-head-desktop space-y-2">
+          <div class="flex items-center justify-between gap-1.5">
             <span class="calm-brand">GMAT 705+</span>
-            <span id="habit-streak-chip" class="badge-primary text-[11px] font-semibold px-2 py-0.5 rounded-full mono">Streak: 0d (0/15m)</span>
+            <span id="habit-streak-chip" class="text-[11px] font-semibold text-[var(--muted-foreground)] mono">0d streak</span>
           </div>
-          <div class="sidebar-only flex items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)] mono">
+          <div class="sidebar-prog-track"><div id="sidebar-prog-fill" class="sidebar-prog-fill" style="width:0%"></div></div>
+          <div class="sidebar-only sidebar-meta-row mono">
             <span id="sidebar-m-pill">Mission 1 / 36</span>
             <span id="sidebar-hrs-pill">0.0h logged</span>
           </div>
@@ -753,6 +788,7 @@
     </header>
 
     <main id="calm-main" class="calm-main space-y-4">
+      <div id="flow-return-bar" class="hidden flow-return-bar"></div>
 
     <!-- FLOATING GMAT ON-SCREEN BASIC CALCULATOR MODAL (DI ONLY) -->
     <div id="calc-modal" class="hidden fixed bottom-5 right-5 z-50 glass-card p-3.5 shadow-xl w-64 space-y-2">
@@ -836,19 +872,34 @@
     <div id="toast" class="hidden fixed bottom-5 left-5 z-50 px-4 py-2 rounded-lg text-xs font-semibold shadow-lg" style="background:var(--btn-success-bg);color:var(--btn-success-fg)">Saved!</div>
 
     <!-- ================================================================== -->
-    <!-- VIEW 1: CALM TODAY COCKPIT + STEP-BY-STEP PLAYBOOK BUDDY (36)      -->
+    <!-- VIEW 1: 1-BY-1 GUIDED FOCUS COCKPIT + 36 PLAYBOOK BUDDY MISSIONS   -->
     <!-- ================================================================== -->
-    <section id="tab-buddy" class="calm-col space-y-4 text-xs">
-      <!-- UNIFIED TODAY 3-STEP COCKPIT & COLLAPSIBLE MISSION RAIL -->
-      <div id="today-cockpit-card" class="glass-card today-cockpit space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+    <section id="tab-buddy" class="guided-col calm-col space-y-4 text-xs">
+      <!-- Thin 4-Step 1-by-1 Journey Progress Stepper (Hidden in Classic View) -->
+      <div id="flow-stepper" class="flow-stepper" role="tablist" aria-label="1-by-1 Guided Flow">
+        <button id="flow-step-warmup" type="button" onclick="explicitWarmupTab=true;setMissionStage('warmup')" class="flow-step active">1. Warmup</button>
+        <button id="flow-step-lesson" type="button" onclick="setMissionStage('lesson')" class="flow-step">2. Lesson</button>
+        <button id="flow-step-steps" type="button" onclick="setMissionStage('steps')" class="flow-step">3. Checklist</button>
+        <button id="flow-step-gate" type="button" onclick="setMissionStage('gate')" class="flow-step">4. Recall &amp; Gate</button>
+      </div>
+
+      <!-- STEP 1 FOCUS CARD: WARMUP & DUE ERROR REDOS (Only visible on 'warmup' or Classic View) -->
+      <div id="today-cockpit-card" data-mstage-panel="warmup" class="glass-card today-cockpit focus-card space-y-4">
+        <div class="sidebar-only flex flex-wrap items-start justify-between gap-2 pb-2 border-b border-[var(--border)]">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-[var(--primary)]">Step 1 of 4 &bull; Daily Warmup</div>
+            <h2 class="text-lg md:text-xl font-bold mt-0.5">Clear Due Error Redos &amp; Warm Up First</h2>
+          </div>
+          <button type="button" onclick="setMissionStage('lesson')" class="quiet-link shrink-0">Skip to Mission &rarr;</button>
+        </div>
+
+        <div class="hdr-classic-only flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
             <span class="badge-primary px-2.5 py-0.5 rounded-full font-bold">TODAY</span>
             <span id="buddy-next-badge" class="badge-warning px-2.5 py-0.5 rounded-full font-semibold mono">Next Up: Mission 1 of 36</span>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <button onclick="jumpToNextIncompleteMission()" class="px-3 py-1.5 rounded-lg font-bold cursor-pointer" style="background:var(--primary);color:var(--primary-foreground)">Jump to Next Unfinished &rarr;</button>
-            <button onclick="openHeaderDrawer()" class="calm-only-btn tab-btn px-2.5 py-1.5 rounded-lg font-semibold">KPIs &amp; Log Hrs</button>
           </div>
         </div>
 
@@ -859,8 +910,8 @@
           </p>
         </div>
 
-        <!-- Calm 3-Step Quick Session Strip -->
-        <div id="today-3step-strip" class="step-grid-3">
+        <!-- Classic-Only 3-Step Summary Strip (No duplicate cards in Guided View!) -->
+        <div id="today-3step-strip" class="hdr-classic-only step-grid-3">
           <div class="today-mini-card">
             <div class="flex items-center justify-between gap-1">
               <span class="font-bold">1. Blind Error Redos</span>
@@ -890,35 +941,50 @@
         <!-- LIVE TODAY'S DUE ERROR-LOG RADAR & PER-ITEM DEEP-LINKS -->
         <div id="buddy-error-radar" class="soft-panel p-3 border-l-4" style="border-left-color:var(--warning)"></div>
 
-        <!-- Switch Mission (36-Mission Stepper) & Playbook Controls (Folded in Calm Mode) -->
-        <details id="buddy-rail-drawer" class="fold" data-fold-key="buddy:rail">
-          <summary>Switch Mission (M1–M36) &amp; Gate Settings <span id="rail-fold-sub" class="fold-sub">(All 36 Self-Teaching Sprints)</span></summary>
-          <div class="fold-body space-y-2.5">
-            <div class="flex flex-wrap items-center gap-1.5 pt-1">
-              <label class="soft-panel px-2.5 py-1.5 flex items-center gap-1.5 cursor-pointer font-semibold">
-                <input id="cfg-focus-tunnel" type="checkbox" onchange="toggleFocusTunnel(this.checked)" />
-                Minimal Tunnel View
-              </label>
-              <label class="soft-panel px-2.5 py-1.5 flex items-center gap-1.5 cursor-pointer font-semibold">
-                <input id="cfg-enforce-gates" type="checkbox" checked onchange="toggleEnforceGates(this.checked)" />
-                Enforce Mastery Gate &amp; Recall
-              </label>
-              <button onclick="switchTab('htmlpb')" class="tab-btn px-3 py-1.5 rounded-lg font-semibold">Read Full HTML Playbook</button>
-            </div>
-            <div id="buddy-rail" class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-12 gap-1.5"></div>
+        <!-- Calm 1-Line 2m Zetamac Warmup + Single Primary Next CTA -->
+        <div class="sidebar-only soft-panel p-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-xs">2-Minute No-Pen Arithmetic Warmup <span id="warmup-zeta-best" class="mono text-[var(--muted-foreground)] font-normal">(Best: 0 / 35+)</span></div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">Optional 2m Zetamac round before launching today&rsquo;s Mission.</div>
           </div>
-        </details>
+          <button onclick="switchTab('detox','zeta')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0">Open 2m Zetamac &rarr;</button>
+        </div>
+
+        <div class="sidebar-only flex flex-wrap items-center justify-end gap-2 pt-1">
+          <button id="warmup-cta-btn" onclick="startDueRedoFlow()" class="px-4 py-2 rounded-lg text-xs font-bold cursor-pointer" style="background:var(--primary);color:var(--primary-foreground)">
+            Start First Due Redo &rarr;
+          </button>
+        </div>
       </div>
 
       <!-- K-1 Opt-In Daily Focus Tunnel (Hidden by default) -->
       <div id="buddy-focus-tunnel" class="hidden tunnel-card space-y-3"></div>
 
-      <!-- Active Buddy Mission Card (With Step-by-Step Focus Tabs) -->
-      <div id="buddy-active-card" class="glass-card p-4 md:p-6 space-y-4"></div>
+      <!-- STEP 2-4 FOCUS CARD: ACTIVE BUDDY MISSION -->
+      <div id="buddy-active-card" class="glass-card focus-card p-4 md:p-6 space-y-4"></div>
 
-      <!-- Detailed Time-Blocked Queue & Coach Snapshot (Folded in Calm Mode, zero clutter!) -->
+      <!-- Quiet On-Demand Drawers Below the Focus Card (Zero Clutter Until Clicked) -->
+      <details id="buddy-rail-drawer" class="fold" data-fold-key="buddy:rail">
+        <summary>Browse All 36 Missions &amp; Gate Settings <span id="rail-fold-sub" class="fold-sub">(Switch Mission Anytime)</span></summary>
+        <div class="fold-body space-y-2.5">
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <label class="soft-panel px-2.5 py-1.5 flex items-center gap-1.5 cursor-pointer font-semibold">
+              <input id="cfg-focus-tunnel" type="checkbox" onchange="toggleFocusTunnel(this.checked)" />
+              Minimal Tunnel View
+            </label>
+            <label class="soft-panel px-2.5 py-1.5 flex items-center gap-1.5 cursor-pointer font-semibold">
+              <input id="cfg-enforce-gates" type="checkbox" checked onchange="toggleEnforceGates(this.checked)" />
+              Enforce Mastery Gate &amp; Recall
+            </label>
+            <button onclick="jumpToNextIncompleteMission()" class="tab-btn px-3 py-1.5 rounded-lg font-semibold">Jump to Next Unfinished</button>
+            <button onclick="switchTab('htmlpb')" class="tab-btn px-3 py-1.5 rounded-lg font-semibold">Read Full HTML Playbook</button>
+          </div>
+          <div id="buddy-rail" class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-12 gap-1.5"></div>
+        </div>
+      </details>
+
       <details id="buddy-schedule-fold" class="fold" data-fold-key="buddy:schedule">
-        <summary>Detailed Time-Blocked Study Queue &amp; Coach Snapshot <span class="fold-sub">(Budget Split + Copy Today Prompt)</span></summary>
+        <summary>Today&rsquo;s Full Time-Blocked Schedule &amp; Coach Snapshot <span class="fold-sub">(Optional)</span></summary>
         <div class="fold-body">
           <div id="buddy-today-queue" class="space-y-3"></div>
         </div>
@@ -1428,6 +1494,7 @@
             <div class="font-semibold text-[var(--muted-foreground)] mb-1">Recent Detox Scores:</div>
             <div id="zeta-history" class="flex flex-wrap gap-1.5 mono"></div>
           </div>
+          <div id="zeta-next-banner" class="hidden zeta-next-banner"></div>
         </div>
       </div>
 
@@ -2430,7 +2497,7 @@ function defaultState() {
     schemaVersion: 2,
     theme: 'system', // 'system' | 'light' | 'dark' | 'paper'
     calmUi: true,
-    missionStage: 'lesson',
+    missionStage: 'warmup',
     subViews: { sim: 'quiz', mocks: 'errors', detox: 'zeta', playbooks: 'topics', funding: 'vault' },
     focusTunnel: false,
     focusMode: 'countdown', // 'countdown' | 'flowtime'
@@ -2527,7 +2594,7 @@ function migrateState(raw) {
     const VALID_SPINES = ['C', 'A', 'B'];
     const VALID_WEEKEND_PAIRS = ['fri_sat', 'sat_sun'];
     const VALID_THEMES = ['system', 'light', 'dark', 'paper'];
-    const VALID_MISSION_STAGES = ['lesson', 'steps', 'gate', 'notes', 'all'];
+    const VALID_MISSION_STAGES = ['warmup', 'lesson', 'steps', 'gate', 'notes', 'all'];
     const VALID_SUBVIEWS = {
       sim: ['quiz', 'di', 'clock'],
       mocks: ['errors', 'mocks'],
@@ -2657,7 +2724,7 @@ function migrateState(raw) {
       schemaVersion: 2,
       theme: (typeof raw.theme === 'string' && VALID_THEMES.includes(raw.theme)) ? raw.theme : 'system',
       calmUi: raw.calmUi !== undefined ? !!raw.calmUi : true,
-      missionStage: (typeof raw.missionStage === 'string' && VALID_MISSION_STAGES.includes(raw.missionStage)) ? raw.missionStage : 'lesson',
+      missionStage: (typeof raw.missionStage === 'string' && VALID_MISSION_STAGES.includes(raw.missionStage)) ? raw.missionStage : 'warmup',
       subViews: sanitizedSubViews,
       focusTunnel: !!raw.focusTunnel,
       focusMode: raw.focusMode === 'flowtime' ? 'flowtime' : 'countdown',
@@ -3698,8 +3765,8 @@ function updateKPIs() {
   const doneToday = dh.lastActiveDate === td;
   const chipEl = document.getElementById('habit-streak-chip');
   if (chipEl) {
-    chipEl.className = (doneToday ? 'badge-success' : 'badge-primary') + ' text-[11px] font-semibold px-2 py-0.5 rounded-full mono';
-    chipEl.textContent = doneToday ? `Streak: ${dh.streakDays}d \u2713 (${minsToday}m)` : `Streak: ${dh.streakDays}d (${minsToday}/15m)`;
+    chipEl.className = 'text-[11px] font-semibold mono ' + (doneToday ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]');
+    chipEl.textContent = doneToday ? `${dh.streakDays}d \u2713 (${minsToday}m)` : `${dh.streakDays}d streak`;
   }
   const kpiHabitEl = document.getElementById('kpi-habit-streak');
   if (kpiHabitEl) {
@@ -3716,9 +3783,21 @@ function updateKPIs() {
   if (sideMEl) sideMEl.textContent = `Mission ${state.curMission} / ${BUDDY_MISSIONS.length}`;
   const sideHrsEl = document.getElementById('sidebar-hrs-pill');
   if (sideHrsEl) sideHrsEl.textContent = `${state.hoursLogged.toFixed(1)}h logged`;
+  const sideDoneM = BUDDY_MISSIONS.filter(x => !!state.missionsDone[x.m]).length;
+  const sideMPct = Math.round((sideDoneM / BUDDY_MISSIONS.length) * 100);
+  const sideProgEl = document.getElementById('sidebar-prog-fill');
+  if (sideProgEl) sideProgEl.style.width = `${sideMPct}%`;
   const cfgSumEl = document.getElementById('cfg-summary-pill');
   if (cfgSumEl) cfgSumEl.textContent = `(${sched.totalWeeks}w \u2022 ${sched.totalHours}h \u2022 Goal ${tgt})`;
   const curMObj = BUDDY_MISSIONS.find(x => x.m === state.curMission) || BUDDY_MISSIONS[0];
+  const warmZetaEl = document.getElementById('warmup-zeta-best');
+  if (warmZetaEl) warmZetaEl.textContent = `(Best: ${state.zetaBest} / 35+)`;
+  const warmCtaEl = document.getElementById('warmup-cta-btn');
+  if (warmCtaEl) {
+    warmCtaEl.textContent = dueNow > 0
+      ? `Start First Due Redo (${dueNow}) \u2192`
+      : `Continue to Mission ${curMObj.m} \u2192`;
+  }
   const s1Pill = document.getElementById('today-s1-pill');
   if (s1Pill) {
     s1Pill.textContent = dueNow > 0 ? `${dueNow} due` : '0 due \u2713';
@@ -3764,8 +3843,9 @@ const SUBVIEW_VALID = {
   playbooks: ['topics', 'cards', 'tools'],
   funding: ['vault', 'programs', 'stack']
 };
-const MISSION_STAGE_KEYS = ['lesson', 'steps', 'gate', 'notes', 'all'];
+const MISSION_STAGE_KEYS = ['warmup', 'lesson', 'steps', 'gate', 'notes', 'all'];
 const MORE_NAV_TABS = new Set(['journey', 'playbooks', 'htmlpb', 'rules', 'funding']);
+let explicitWarmupTab = false;
 let topicsExpandAll = false;
 let topicDeepOpen = {};
 
@@ -3835,16 +3915,122 @@ function setSubView(tabKey, subKey, silent) {
   if (!silent) saveState();
 }
 
+function isTodayWarmupCleared() {
+  const td = todayISO();
+  return state.zetaBest >= 35 || !!(state.todayQueueDone && state.todayQueueDone[td] && state.todayQueueDone[td].warmup);
+}
+
+function startDueRedoFlow() {
+  const due = getDueTodayErrors();
+  if (due.length > 0) {
+    jumpToErrorItem(due[0].id);
+  } else {
+    goToMissionStage('lesson');
+  }
+}
+
+function goToMissionStage(st) {
+  explicitWarmupTab = (st === 'warmup');
+  if (curTab !== 'buddy') switchTab('buddy');
+  setMissionStage(st);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderFlowReturnBar() {
+  const bar = document.getElementById('flow-return-bar');
+  if (!bar) return;
+  const calm = state.calmUi !== false;
+  if (!calm || curTab === 'buddy') {
+    bar.classList.add('hidden');
+    return;
+  }
+  const curM = state.curMission || 1;
+  const dueCnt = getDueTodayErrors().length;
+  if (curTab === 'mocks' && state.subViews && state.subViews.mocks === 'errors') {
+    bar.classList.remove('hidden');
+    if (dueCnt > 0) {
+      bar.innerHTML = `<div><strong>Due Error Redo Flow</strong> &bull; <span class="text-[var(--warning)] font-semibold">${dueCnt} due redo${dueCnt === 1 ? '' : 's'} remaining today</span></div><div class="flex items-center gap-2"><button type="button" onclick="goToMissionStage('warmup')" class="quiet-link">&larr; Back to Warmup</button><button type="button" onclick="goToMissionStage('lesson')" class="badge-primary px-3 py-1 rounded-lg font-semibold cursor-pointer">Skip to Mission ${curM} &rarr;</button></div>`;
+    } else {
+      bar.innerHTML = `<div><strong class="text-[var(--success)]">\u2713 Zero Due Error Redos Remaining Today!</strong> <span class="text-[var(--muted-foreground)]">Next step: Mission ${curM} of ${BUDDY_MISSIONS.length}.</span></div><button type="button" onclick="goToMissionStage('lesson')" class="px-3.5 py-1.5 rounded-lg font-bold cursor-pointer" style="background:var(--primary);color:var(--primary-foreground)">Continue to Mission ${curM} \u2192</button>`;
+    }
+    return;
+  }
+  if (curTab === 'detox') {
+    bar.classList.remove('hidden');
+    bar.innerHTML = `<div><strong>2-Minute Arithmetic Warmup</strong> &bull; <span class="text-[var(--muted-foreground)]">Active Frontier: Mission ${curM} of ${BUDDY_MISSIONS.length}</span></div><button type="button" onclick="goToMissionStage('lesson')" class="px-3.5 py-1.5 rounded-lg font-bold cursor-pointer" style="background:var(--primary);color:var(--primary-foreground)">Continue to Mission ${curM} \u2192</button>`;
+    return;
+  }
+  if (curTab === 'sim' || curTab === 'playbooks') {
+    bar.classList.remove('hidden');
+    const backStage = (state.missionStage && state.missionStage !== 'warmup') ? state.missionStage : 'lesson';
+    bar.innerHTML = `<div><strong>Guided Context</strong> &bull; <span class="text-[var(--muted-foreground)]">Working on Mission ${curM} of ${BUDDY_MISSIONS.length}</span></div><button type="button" onclick="goToMissionStage('${backStage}')" class="badge-primary px-3 py-1 rounded-lg font-semibold cursor-pointer">&larr; Return to Mission ${curM}</button>`;
+    return;
+  }
+  bar.classList.add('hidden');
+}
+
+function formatLessonBlocks(rawHtml) {
+  const parts = String(rawHtml || '')
+    .split(/<br\s*\/?>/i)
+    .map(p => p.replace(/^\s*(?:•|\&bull;)\s*/, '').trim())
+    .filter(Boolean);
+  if (!parts.length) return '';
+  let out = '';
+  parts.forEach((seg, idx) => {
+    if (idx === 0 && /^<strong>[^<]+<\/strong>$/i.test(seg)) {
+      const cleanHead = seg.replace(/<\/?strong>/gi, '').replace(/:\s*$/, '');
+      out += `<div class="lesson-head">${cleanHead}</div>`;
+    } else {
+      out += `<div class="lesson-point">${seg}</div>`;
+    }
+  });
+  return out;
+}
+
 function applyMissionStage() {
   const calm = state.calmUi !== false;
-  const st = MISSION_STAGE_KEYS.includes(state.missionStage) ? state.missionStage : 'lesson';
+  let st = MISSION_STAGE_KEYS.includes(state.missionStage) ? state.missionStage : 'warmup';
+  if (calm && !explicitWarmupTab && st === 'warmup' && getDueTodayErrors().length === 0 && isTodayWarmupCleared()) {
+    st = 'lesson';
+  }
   state.missionStage = st;
   MISSION_STAGE_KEYS.forEach(k => {
     const btn = document.getElementById(`mstage-btn-${k}`);
     if (btn) btn.classList.toggle('active', k === st);
   });
+  const fMap = {
+    warmup: document.getElementById('flow-step-warmup'),
+    lesson: document.getElementById('flow-step-lesson'),
+    steps: document.getElementById('flow-step-steps'),
+    gate: document.getElementById('flow-step-gate')
+  };
+  const curMObj = BUDDY_MISSIONS.find(x => x.m === state.curMission) || BUDDY_MISSIONS[0];
+  const mDoneSteps = (curMObj.steps || []).length > 0 && (curMObj.steps || []).every((_, idx) => !!state.missionSteps[`m${curMObj.m}_s${idx}`]);
+  const mGatePassed = state.missionGates[curMObj.m] === curMObj.gateQ.ans;
+  const warmDone = getDueTodayErrors().length === 0 && isTodayWarmupCleared();
+  if (fMap.warmup) {
+    fMap.warmup.classList.toggle('active', st === 'warmup');
+    fMap.warmup.classList.toggle('done', warmDone && st !== 'warmup');
+  }
+  if (fMap.lesson) {
+    fMap.lesson.classList.toggle('active', st === 'lesson');
+    fMap.lesson.classList.toggle('done', st === 'steps' || st === 'gate' || st === 'notes');
+  }
+  if (fMap.steps) {
+    fMap.steps.classList.toggle('active', st === 'steps');
+    fMap.steps.classList.toggle('done', mDoneSteps && st !== 'steps');
+  }
+  if (fMap.gate) {
+    fMap.gate.classList.toggle('active', st === 'gate' || st === 'notes');
+    fMap.gate.classList.toggle('done', mGatePassed && st !== 'gate' && st !== 'notes');
+  }
+  const cockpit = document.getElementById('today-cockpit-card');
+  if (cockpit) {
+    cockpit.classList.toggle('mstage-hidden', calm && !state.focusTunnel && st !== 'warmup' && st !== 'all');
+  }
   const card = document.getElementById('buddy-active-card');
   if (!card) return;
+  card.classList.toggle('mstage-hidden', calm && !state.focusTunnel && st === 'warmup');
   card.querySelectorAll('[data-mstage-panel]').forEach(panel => {
     const pKey = panel.dataset.mstagePanel;
     panel.classList.toggle('mstage-hidden', calm && st !== 'all' && pKey !== st);
@@ -3852,7 +4038,8 @@ function applyMissionStage() {
 }
 
 function setMissionStage(st, silent) {
-  state.missionStage = MISSION_STAGE_KEYS.includes(st) ? st : 'lesson';
+  explicitWarmupTab = (st === 'warmup');
+  state.missionStage = MISSION_STAGE_KEYS.includes(st) ? st : 'warmup';
   applyMissionStage();
   if (!silent) saveState();
 }
@@ -3885,7 +4072,8 @@ function toggleCalmUi(v) {
   state.calmUi = !!v;
   closeHeaderDrawer();
   syncUiMode();
-  saveState(state.calmUi ? 'Calm Sidebar Cockpit ON' : 'Classic Full Layout ON');
+  renderFlowReturnBar();
+  saveState(state.calmUi ? 'Calm Guided Mode ON' : 'Classic Full Layout ON');
   refreshActiveView();
 }
 
@@ -3934,6 +4122,7 @@ function refreshActiveView() {
   else if (curTab === 'mocks') { renderMocksTable(); renderScoreSim(); calcTwoSit(); renderErrorLog(); }
   else if (curTab === 'funding') { renderFunding(); renderStack(); renderDhaka(); renderVault71(); }
   syncTab9TimerNotice();
+  renderFlowReturnBar();
   hydrateIcons();
   if (state.glossifyEnabled) runScopedGlossify(curTab);
 }
@@ -3976,17 +4165,18 @@ function toggleEnforceGates(v) {
 }
 
 function selectBuddyMission(mNum) {
-  const prev = state.curMission;
+  explicitWarmupTab = false;
   state.curMission = clamp(Number(mNum) || 1, 1, BUDDY_MISSIONS.length);
-  if (state.curMission !== prev) state.missionStage = 'lesson';
+  state.missionStage = 'lesson';
   saveState();
   renderBuddyView();
 }
 
 function jumpToNextIncompleteMission() {
+  explicitWarmupTab = false;
   const nxt = BUDDY_MISSIONS.find(m => !state.missionsDone[m.m]) || BUDDY_MISSIONS[BUDDY_MISSIONS.length - 1];
-  if (state.curMission !== nxt.m) state.missionStage = 'lesson';
   state.curMission = nxt.m;
+  state.missionStage = 'lesson';
   saveState(`Jumped to Mission ${nxt.m}!`);
   renderBuddyView();
 }
@@ -4043,6 +4233,7 @@ function completeAndAdvanceMission(mNum) {
     }
   }
   state.missionsDone[mNum] = true;
+  explicitWarmupTab = false;
   if (mNum < BUDDY_MISSIONS.length) {
     state.curMission = mNum + 1;
     state.missionStage = 'lesson';
@@ -4119,6 +4310,7 @@ function renderFocusTunnel() {
   const strip3 = document.getElementById('today-3step-strip');
   const railDrawer = document.getElementById('buddy-rail-drawer');
   const schedFold = document.getElementById('buddy-schedule-fold');
+  const flowStepper = document.getElementById('flow-stepper');
   const on = !!state.focusTunnel;
   if (radar) radar.classList.toggle('hidden', on);
   if (tq) tq.classList.toggle('hidden', on);
@@ -4126,6 +4318,7 @@ function renderFocusTunnel() {
   if (strip3) strip3.classList.toggle('hidden', on);
   if (railDrawer) railDrawer.classList.toggle('hidden', on);
   if (schedFold) schedFold.classList.toggle('hidden', on);
+  if (flowStepper) flowStepper.classList.toggle('hidden', on);
   if (!box) return;
   box.classList.toggle('hidden', !on);
   if (!on) return;
@@ -4217,73 +4410,77 @@ function renderBuddyView() {
     ? (lblLower.includes('di') || lblLower.includes('simulator') ? 'di' : 'quiz')
     : (tTab === 'mocks' ? (lblLower.includes('error') || lblLower.includes('rule') ? 'errors' : 'mocks') : '');
   const stepsDoneCount = (m.steps || []).filter((_, idx) => !!state.missionSteps[`m${m.m}_s${idx}`]).length;
-  const curStage = MISSION_STAGE_KEYS.includes(state.missionStage) ? state.missionStage : 'lesson';
+  const stepsTotal = (m.steps || []).length || 1;
+  const stepsPct = Math.round((stepsDoneCount / stepsTotal) * 100);
+  const curStage = MISSION_STAGE_KEYS.includes(state.missionStage) ? state.missionStage : 'warmup';
 
   document.getElementById('buddy-active-card').innerHTML = `
     <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border)]">
       <div class="space-y-1">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="badge-primary px-2.5 py-0.5 rounded font-bold mono">MISSION ${m.m} / ${totM} &bull; ${escapeHtml(m.phase)}</span>
-          <span class="badge-warning px-2.5 py-0.5 rounded font-semibold mono">~${m.est_hrs || m.hrs}h (${escapeHtml(m.hrs)})</span>
-          <span class="soft-panel px-2.5 py-0.5 mono">${escapeHtml(m.timer)}</span>
-          ${(m.subtype_keys || []).map(sk => `<button onclick="startSubtypeDrill('${escapeHtml(sk)}')" class="tab-btn px-2 py-0.5 rounded mono text-[11px]" title="Drill ${escapeHtml(sk)} in Simulator">${escapeHtml(sk)} &rarr;</button>`).join('')}
+        <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[var(--primary)]">
+          <span>MISSION ${m.m} OF ${totM} &bull; ${escapeHtml(m.phase)}</span>
+          <span data-est-hrs="1" class="text-[var(--muted-foreground)] font-normal">&bull; ~${m.est_hrs || m.hrs}h (${escapeHtml(m.hrs)})</span>
+          <span class="text-[var(--muted-foreground)] font-normal">&bull; ${escapeHtml(m.timer)}</span>
         </div>
-        <h3 class="text-base md:text-xl font-bold pt-1">${escapeHtml(m.title)}</h3>
+        <h3 class="text-lg md:text-xl font-bold pt-0.5">${escapeHtml(m.title)}</h3>
       </div>
-      <label class="soft-panel px-3 py-1.5 flex items-center gap-1.5 cursor-pointer font-bold">
+      <label class="soft-panel px-2.5 py-1 flex items-center gap-1.5 cursor-pointer text-[11px] font-semibold shrink-0">
         <input type="checkbox" ${mDone ? 'checked' : ''} onchange="toggleMissionDoneFlag(${m.m})" />
-        ${mDone ? 'Mission Completed \u2713' : 'Mark Completed'}
+        ${mDone ? 'Completed \u2713' : 'Mark Done'}
       </label>
     </div>
 
-    <div class="stage-bar" role="tablist" aria-label="Mission execution stages">
-      <button id="mstage-btn-lesson" type="button" onclick="setMissionStage('lesson')" class="stage-pill ${curStage === 'lesson' ? 'active' : ''}">1. Why &amp; Lesson</button>
-      <button id="mstage-btn-steps" type="button" onclick="setMissionStage('steps')" class="stage-pill ${curStage === 'steps' ? 'active' : ''}">2. Action Checklist (${stepsDoneCount}/${m.steps.length})</button>
-      <button id="mstage-btn-gate" type="button" onclick="setMissionStage('gate')" class="stage-pill ${curStage === 'gate' ? 'active' : ''}">3. Recall &amp; Gate ${gPassed ? '\u2713' : ''}</button>
-      <button id="mstage-btn-notes" type="button" onclick="setMissionStage('notes')" class="stage-pill ${curStage === 'notes' ? 'active' : ''}">4. Notes</button>
-      <button id="mstage-btn-all" type="button" onclick="setMissionStage('all')" class="stage-pill ${curStage === 'all' ? 'active' : ''}">View All</button>
-    </div>
-
-    <div data-mstage-panel="lesson" class="space-y-3">
+    <div data-mstage-panel="lesson" class="space-y-4">
       <div class="soft-panel p-3.5 border-l-4 leading-relaxed" style="border-left-color:var(--warning)">
-        <strong>Why Your Buddy Assigns This Right Now:</strong> ${escapeHtml(m.why)}
+        <strong>Why Right Now:</strong> ${escapeHtml(m.why)}
       </div>
-      <div data-gloss-scope="1" class="soft-panel p-4 space-y-2 leading-relaxed border border-[var(--primary)]">
-        ${m.lesson}
+      <div data-gloss-scope="1" class="lesson-blocks">
+        ${formatLessonBlocks(m.lesson)}
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-        <button onclick="switchTab('${escapeHtml(tTab)}'${tSub ? `,'${escapeHtml(tSub)}'` : ''})" class="px-4 py-2 rounded-lg font-bold cursor-pointer" style="background:var(--primary);color:var(--primary-foreground)">
+        <button onclick="switchTab('${escapeHtml(tTab)}'${tSub ? `,'${escapeHtml(tSub)}'` : ''})" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold">
           \u26a1 ${escapeHtml(m.toolLbl)} &rarr;
         </button>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-[var(--muted-foreground)] font-semibold">Exact Curated Links:</span>
-          ${m.links.map(lk => `<a href="${escapeHtml(lk.url)}" target="_blank" rel="noopener noreferrer" class="badge-primary px-2.5 py-1.5 rounded-lg font-semibold">${escapeHtml(lk.lbl)} &nearr;</a>`).join('')}
-          <button type="button" onclick="setMissionStage('steps')" class="calm-only-btn tab-btn px-3 py-1.5 rounded-lg font-semibold">Next: 2. Action Checklist &rarr;</button>
-        </div>
+        <button type="button" onclick="setMissionStage('steps')" class="calm-only-btn px-4 py-2 rounded-lg text-xs font-bold cursor-pointer" style="background:var(--primary);color:var(--primary-foreground)">
+          Got It &mdash; Go to Action Checklist &rarr;
+        </button>
       </div>
+      <details class="fold">
+        <summary>Study Links (${m.links.length}) &amp; Subtype Drills <span class="fold-sub">(Curated external references)</span></summary>
+        <div class="fold-body space-y-2 pt-1">
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${m.links.map(lk => `<a href="${escapeHtml(lk.url)}" target="_blank" rel="noopener noreferrer" class="badge-primary px-2.5 py-1.5 rounded-lg font-semibold">${escapeHtml(lk.lbl)} &nearr;</a>`).join('')}
+          </div>
+          ${(m.subtype_keys || []).length ? `<div class="flex flex-wrap items-center gap-1.5 pt-1"><span class="text-[11px] text-[var(--muted-foreground)] font-semibold">Drill Subtypes:</span>${(m.subtype_keys || []).map(sk => `<button onclick="startSubtypeDrill('${escapeHtml(sk)}')" class="tab-btn px-2 py-0.5 rounded mono text-[11px]" title="Drill ${escapeHtml(sk)} in Simulator">${escapeHtml(sk)} &rarr;</button>`).join('')}</div>` : ''}
+        </div>
+      </details>
     </div>
 
-    <div data-mstage-panel="steps" id="buddy-steps-box" class="space-y-2.5">
-      <div class="font-bold text-sm">Step-by-Step Execution Checklist (Check Off As You Go):</div>
-      <div class="space-y-1.5">
+    <div data-mstage-panel="steps" id="buddy-steps-box" class="space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="font-bold text-sm">Step 3 of 4 &bull; Action Checklist</div>
+        <span class="mono text-xs font-semibold text-[var(--muted-foreground)]">${stepsDoneCount} / ${m.steps.length} complete</span>
+      </div>
+      <div class="sidebar-prog-track"><div class="sidebar-prog-fill" style="width:${stepsPct}%"></div></div>
+      <div class="space-y-2">
         ${m.steps.map((st, idx) => {
           const sk = `m${m.m}_s${idx}`;
           const chk = !!state.missionSteps[sk];
-          return `<label class="soft-panel p-3 flex items-start gap-2.5 cursor-pointer">
-            <input type="checkbox" ${chk ? 'checked' : ''} onchange="toggleMissionStep(${m.m},${idx})" class="mt-0.5" />
-            <span class="leading-relaxed ${chk ? 'line-through opacity-60' : 'font-medium'}">${escapeHtml(st)}</span>
+          return `<label class="step-check-item">
+            <input type="checkbox" ${chk ? 'checked' : ''} onchange="toggleMissionStep(${m.m},${idx})" class="mt-1 shrink-0" />
+            <span class="${chk ? 'line-through opacity-60' : 'font-medium'}">${escapeHtml(st)}</span>
           </label>`;
         }).join('')}
       </div>
-      <div class="calm-only-btn flex items-center justify-between pt-1">
-        <button type="button" onclick="setMissionStage('lesson')" class="tab-btn px-3 py-1.5 rounded-lg font-semibold">&larr; 1. Lesson</button>
-        <button type="button" onclick="setMissionStage('gate')" class="badge-primary px-3 py-1.5 rounded-lg font-bold cursor-pointer">Next: 3. Recall &amp; Gate &rarr;</button>
+      <div class="calm-only-btn flex items-center justify-between pt-2">
+        <button type="button" onclick="setMissionStage('lesson')" class="quiet-link">&larr; Back to Lesson</button>
+        <button type="button" onclick="setMissionStage('gate')" class="px-4 py-2 rounded-lg text-xs font-bold cursor-pointer" style="background:var(--primary);color:var(--primary-foreground)">Next: Recall &amp; Gate &rarr;</button>
       </div>
     </div>
 
-    <div data-mstage-panel="gate" class="space-y-3">
+    <div data-mstage-panel="gate" class="space-y-4">
       ${m.recall_check ? `
-        <div id="buddy-recall-box" class="soft-panel p-3.5 space-y-2 border-l-4" style="border-left-color:var(--primary)">
+        <div id="buddy-recall-box" class="soft-panel p-4 space-y-2.5 border-l-4" style="border-left-color:var(--primary)">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <strong class="text-sm">Closed-Book Active-Recall Check (Testing Effect):</strong>
             <label class="flex items-center gap-1.5 cursor-pointer font-semibold ${rDone ? 'text-[var(--success)]' : ''}">
@@ -4291,17 +4488,17 @@ function renderBuddyView() {
               Recall Verified \u2713
             </label>
           </div>
-          <div class="font-medium">${escapeHtml(m.recall_check.q)}</div>
+          <div class="font-medium text-sm leading-relaxed">${escapeHtml(m.recall_check.q)}</div>
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="toggleMissionRecallReveal(${m.m})" class="tab-btn px-2.5 py-1 rounded font-semibold">${rRev ? 'Hide Answer' : 'Reveal Recall Answer'}</button>
           </div>
-          ${rRev ? `<div class="p-2.5 rounded border border-[var(--border)] bg-[var(--card)] font-semibold text-[var(--primary)]">${escapeHtml(m.recall_check.a)}</div>` : ''}
+          ${rRev ? `<div class="p-3 rounded border border-[var(--border)] bg-[var(--card)] font-semibold text-[var(--primary)] leading-relaxed">${escapeHtml(m.recall_check.a)}</div>` : ''}
         </div>
       ` : ''}
 
       <div id="buddy-gate-box" class="soft-panel p-4 space-y-3 border-t-2" style="border-top-color:var(--primary)">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="font-bold text-sm">Mission ${m.m} Mastery Gate Check (Pass Before Advancing to Next!):</span>
+          <span class="font-bold text-sm">Step 4 of 4 &bull; Mission ${m.m} Mastery Gate Check</span>
           <span class="mono font-bold ${gPassed ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${gPassed ? '\u2713 GATE PASSED!' : 'Select 1 Answer Below'}</span>
         </div>
         <div class="font-semibold text-sm leading-relaxed">${escapeHtml(m.gateQ.q)}</div>
@@ -4309,7 +4506,7 @@ function renderBuddyView() {
           ${m.gateQ.opts.map((opt, oi) => {
             let cls = 'border-[var(--border)] bg-[var(--card)]';
             if (gPick === oi) cls = (oi === m.gateQ.ans) ? 'badge-success font-bold' : 'badge-error font-bold';
-            return `<button onclick="pickMissionGate(${m.m},${oi})" class="w-full text-left p-2.5 rounded-lg border transition cursor-pointer ${cls}">${escapeHtml(opt)}</button>`;
+            return `<button onclick="pickMissionGate(${m.m},${oi})" class="w-full text-left p-3 rounded-lg border transition cursor-pointer ${cls}">${escapeHtml(opt)}</button>`;
           }).join('')}
         </div>
         ${gPick !== undefined ? `
@@ -4319,23 +4516,31 @@ function renderBuddyView() {
         ` : ''}
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-          <button onclick="if(state.curMission>1) selectBuddyMission(state.curMission-1)" class="tab-btn px-3 py-1.5 rounded-lg">&larr; Previous Mission</button>
+          <button type="button" onclick="setMissionStage('steps')" class="quiet-link">&larr; Back to Checklist</button>
           <button onclick="completeAndAdvanceMission(${m.m})" class="px-4 py-2 rounded-lg font-bold cursor-pointer" style="background:var(--btn-success-bg);color:var(--btn-success-fg)">
-            ${m.m < totM ? `\u2713 Complete Mission ${m.m} &amp; Advance to Next &rarr;` : `\u2713 Finish Mission ${m.m}`}
+            ${m.m < totM ? `\u2713 Complete Mission ${m.m} &amp; Advance to Next \u2192` : `\u2713 Finish Mission ${m.m}`}
           </button>
         </div>
       </div>
     </div>
 
-    <div data-mstage-panel="notes" class="soft-panel p-3 space-y-2">
+    <div data-mstage-panel="notes" class="soft-panel p-4 space-y-2.5">
       <div class="flex items-center justify-between gap-2">
         <label for="m-note" class="font-bold text-xs">My Notes for Mission ${m.m}</label>
         <span id="note-saved" class="text-[11px] text-[var(--muted-foreground)] mono"></span>
       </div>
-      <textarea id="m-note" rows="3" maxlength="4000" class="w-full text-xs" placeholder="Personal notes, traps, or formulas for Mission ${m.m}..." oninput="saveMissionNote(${m.m}, this.value)">${escapeHtml((state.missionNotes && state.missionNotes[String(m.m)]) || '')}</textarea>
+      <textarea id="m-note" rows="4" maxlength="4000" class="w-full text-xs" placeholder="Personal notes, traps, or formulas for Mission ${m.m}..." oninput="saveMissionNote(${m.m}, this.value)">${escapeHtml((state.missionNotes && state.missionNotes[String(m.m)]) || '')}</textarea>
       <div class="calm-only-btn flex justify-between pt-1">
-        <button type="button" onclick="setMissionStage('gate')" class="tab-btn px-3 py-1 rounded text-[11px] font-semibold">&larr; 3. Recall &amp; Gate</button>
-        <button type="button" onclick="setMissionStage('all')" class="tab-btn px-3 py-1 rounded text-[11px] font-semibold">Show All Mission Stages</button>
+        <button type="button" onclick="setMissionStage('lesson')" class="quiet-link">&larr; Back to Lesson</button>
+        <button type="button" onclick="setMissionStage('gate')" class="quiet-link">Go to Recall &amp; Gate &rarr;</button>
+      </div>
+    </div>
+
+    <div class="calm-only-btn quiet-footer-links">
+      <div>${m.m > 1 ? `<button type="button" onclick="selectBuddyMission(${m.m - 1})" class="quiet-link">&larr; Previous Mission (M${m.m - 1})</button>` : `<span class="text-[11px] text-[var(--muted-foreground)]">Mission ${m.m} / ${totM}</span>`}</div>
+      <div class="flex items-center gap-2">
+        <button id="mstage-btn-notes" type="button" onclick="setMissionStage('${curStage === 'notes' ? 'lesson' : 'notes'}')" class="quiet-link">${curStage === 'notes' ? 'Close Notes' : 'Notes'}</button>
+        <button id="mstage-btn-all" type="button" onclick="setMissionStage('${curStage === 'all' ? 'lesson' : 'all'}')" class="quiet-link">${curStage === 'all' ? '1-by-1 View' : 'View All Stages'}</button>
       </div>
     </div>
   `;
@@ -4980,6 +5185,12 @@ function startZeta() {
       if (zetaCur > state.zetaBest) state.zetaBest = zetaCur;
       creditDailyHabit();
       saveState(`Zetamac round logged: ${zetaCur}`); renderDetoxView();
+      const zBan = document.getElementById('zeta-next-banner');
+      if (zBan) {
+        zBan.innerHTML = `<div><strong class="text-[var(--success)]">\u2713 Zetamac Round Logged (Score: ${zetaCur})!</strong> <span class="text-[var(--muted-foreground)]">Ready to launch Mission ${state.curMission}.</span></div><button type="button" onclick="goToMissionStage('lesson')" class="px-3.5 py-1.5 rounded-lg font-bold cursor-pointer shrink-0" style="background:var(--primary);color:var(--primary-foreground)">Continue to Mission ${state.curMission} \u2192</button>`;
+        zBan.classList.remove('hidden');
+      }
+      renderFlowReturnBar();
     }
   }, 1000);
 }
@@ -6425,6 +6636,7 @@ function passDueRedoNow(id) {
   creditDailyHabit();
   saveState(nextPasses >= 3 ? '3/3 Clean! Error item RETIRED.' : `Clean Re-Solve Logged! Next redo scheduled for ${e.nextDueAt}`);
   renderErrorLog();
+  renderFlowReturnBar();
 }
 
 function failDueRedoNow(id) {
@@ -6442,6 +6654,7 @@ function failDueRedoNow(id) {
   delete redoRevealed[String(e.id)];
   saveState(`Reset to 48h (+2d -> ${e.nextDueAt}). Review IF-THEN rule carefully!`);
   renderErrorLog();
+  renderFlowReturnBar();
 }
 
 function addErrorRow() {
@@ -6584,7 +6797,7 @@ function renderErrorLog() {
     `;
   } else {
     dueBox.style.borderLeftColor = 'var(--success)';
-    dueBox.innerHTML = `<div class="flex items-center justify-between gap-2"><strong class="text-[var(--success)]">\u2713 All Due 48h / +7d / +21d Cold Re-Solves Cleared for Today (${todayISO()})!</strong><span class="mono text-[var(--muted-foreground)]">New misses logged today will automatically appear here in 48 hours.</span></div>`;
+    dueBox.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><div><strong class="text-[var(--success)]">\u2713 All Due 48h / +7d / +21d Cold Re-Solves Cleared for Today (${todayISO()})!</strong> <span class="mono text-[var(--muted-foreground)]">New misses appear here in 48 hours.</span></div><button type="button" onclick="goToMissionStage('lesson')" class="calm-only-btn px-3.5 py-1.5 rounded-lg font-bold cursor-pointer shrink-0" style="background:var(--primary);color:var(--primary-foreground)">Continue to Mission ${state.curMission} \u2192</button></div>`;
   }
 
   // Leak Breakdown Analytics
